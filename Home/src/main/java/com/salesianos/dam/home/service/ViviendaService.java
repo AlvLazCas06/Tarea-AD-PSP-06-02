@@ -43,8 +43,6 @@ public class ViviendaService {
 
     public Vivienda save(ViviendaCreateRequest cmd) {
         Vivienda vivienda = cmd.toEntity();
-        if (vivienda.getPrecio() >  1_000_000 || vivienda.getMetrosCuadrados() > 1_000_000)
-            throw new OutOfRangeException();
         return viviendaRepository.save(vivienda);
     }
 

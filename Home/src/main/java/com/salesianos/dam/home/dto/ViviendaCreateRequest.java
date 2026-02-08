@@ -3,6 +3,8 @@ package com.salesianos.dam.home.dto;
 import com.salesianos.dam.home.model.EstadoVivienda;
 import com.salesianos.dam.home.model.TipoVivienda;
 import com.salesianos.dam.home.model.Vivienda;
+import com.salesianos.dam.home.validation.annotation.MetresMax;
+import com.salesianos.dam.home.validation.annotation.PriceMax;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -22,9 +24,11 @@ public record ViviendaCreateRequest(
         String provincia,
         @NotNull
         @Min(0)
+        @PriceMax
         Double precio,
         @NotNull
         @Min(1)
+        @MetresMax
         Integer metrosCuadrados,
         @NotNull
         @Min(0)
