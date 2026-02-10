@@ -17,4 +17,6 @@ public @interface PriceMax {
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 
+    int precioMax();
+
 }

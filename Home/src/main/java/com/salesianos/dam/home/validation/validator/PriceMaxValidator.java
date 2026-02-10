@@ -7,11 +7,16 @@ import jakarta.validation.ConstraintValidatorContext;
 
 public class PriceMaxValidator implements ConstraintValidator<PriceMax, Double> {
 
+    private int priceMax;
+
+    @Override
+    public void initialize(PriceMax constraintAnnotation) {
+        ConstraintValidator.super.initialize(constraintAnnotation);
+        priceMax = constraintAnnotation.precioMax();
+    }
+
     @Override
     public boolean isValid(Double price, ConstraintValidatorContext constraintValidatorContext) {
-        if (price != null && price > 1_000_000) {
-            throw new OutOfRangeException();
-        }
-        return true;
+        return price != null && price < priceMax;
     }
 }

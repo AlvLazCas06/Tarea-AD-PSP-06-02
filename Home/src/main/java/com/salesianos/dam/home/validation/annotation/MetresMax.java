@@ -17,4 +17,6 @@ public @interface MetresMax {
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
 
+    int metrosCuadradosMax();
+
 }

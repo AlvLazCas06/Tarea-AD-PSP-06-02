@@ -24,11 +24,11 @@ public record ViviendaCreateRequest(
         String provincia,
         @NotNull
         @Min(0)
-        @PriceMax
+        @PriceMax(precioMax = 1_000_000)
         Double precio,
         @NotNull
         @Min(1)
-        @MetresMax
+        @MetresMax(metrosCuadradosMax = 1_000)
         Integer metrosCuadrados,
         @NotNull
         @Min(0)

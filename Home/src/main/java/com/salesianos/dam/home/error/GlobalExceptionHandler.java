@@ -1,5 +1,6 @@
 package com.salesianos.dam.home.error;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.salesianos.dam.home.exception.OutOfRangeException;
 import com.salesianos.dam.home.exception.ViviendaNotFoundException;
 import lombok.Builder;
@@ -51,7 +52,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     record ApiValidationSubError(
             String object,
             String message,
+            @JsonInclude(JsonInclude.Include.NON_NULL)
             String field,
+            @JsonInclude(JsonInclude.Include.NON_NULL)
             Object rejectedValue
     ) {
 

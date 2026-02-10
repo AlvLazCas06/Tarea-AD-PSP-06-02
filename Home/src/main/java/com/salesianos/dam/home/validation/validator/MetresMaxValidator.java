@@ -6,11 +6,17 @@ import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
 public class MetresMaxValidator implements ConstraintValidator<MetresMax, Integer> {
+
+    private int metroCuadradosMax;
+
+    @Override
+    public void initialize(MetresMax constraintAnnotation) {
+        ConstraintValidator.super.initialize(constraintAnnotation);
+        metroCuadradosMax = constraintAnnotation.metrosCuadradosMax();
+    }
+
     @Override
     public boolean isValid(Integer metres, ConstraintValidatorContext constraintValidatorContext) {
-        if (metres != null && metres > 1_000_000) {
-            throw new OutOfRangeException();
-        }
-        return true;
+        return metres != null && metres < metroCuadradosMax;
     }
 }
